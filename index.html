@@ -328,7 +328,7 @@ html.js.motore-ko #nomotore{display:block}
 <div class="card"><h3>Limiti per questo paziente</h3><ul class="lista" id="limiti"></ul></div>
 
 <div class="foot">
-  <strong>Fonte.</strong> Byrne RA, Rossello X, Coughlan JJ, et al. 2023 ESC Guidelines for the management of acute coronary syndromes. <em>Eur Heart J</em> 2023;44:3720–3826, doi:10.1093/eurheartj/ehad191 — Supplementary data, sezione 12.1.3 (sanguinamento con antiaggreganti, AVK e NOAC, p. 27; cardiochirurgia e GP IIb/IIIa, p. 28). <strong>Schede tecniche</strong>, lette fra il 1° e il 2 ottobre 2026: idarucizumab (EMA), andexanet alfa (EMA, autorizzazione condizionata), complesso protrombinico a 4 fattori (AIFA), fitomenadione (AIFA), protamina solfato (AIFA), complesso protrombinico attivato (AIFA), eptacog alfa (EMA). Ogni numero mostrato porta la sua provenienza.<br><br>
+  <strong>Fonte.</strong> Byrne RA, Rossello X, Coughlan JJ, et al. 2023 ESC Guidelines for the management of acute coronary syndromes. <em>Eur Heart J</em> 2023;44:3720–3826, doi:10.1093/eurheartj/ehad191 — Supplementary data, sezione 12.1.3 (sanguinamento con antiaggreganti, AVK e NOAC, p. 27; cardiochirurgia e GP IIb/IIIa, p. 28). Per l'intervento non cardiaco d'urgenza: Halvorsen S, Mehilli J, Cassese S, et al. 2022 ESC Guidelines on cardiovascular assessment and management of patients undergoing non-cardiac surgery. <em>Eur Heart J</em> 2022;43:3826–3924, doi:10.1093/eurheartj/ehac270 — Rec. Table 14, p. 3868, e testo a p. 3865. <strong>Schede tecniche</strong>, lette fra il 1° e il 2 ottobre 2026: idarucizumab (EMA), andexanet alfa (EMA, autorizzazione condizionata), complesso protrombinico a 4 fattori (AIFA), fitomenadione (AIFA), protamina solfato (AIFA), complesso protrombinico attivato (AIFA), eptacog alfa (EMA). Ogni numero mostrato porta la sua provenienza.<br><br>
   Strumento personale di studio e consultazione: <strong>non sostituisce il giudizio clinico né la scheda tecnica del farmaco</strong>. Non salva i dati e non li invia in rete.
 </div>
 </div>
@@ -397,7 +397,7 @@ html.js.motore-ko #nomotore{display:block}
     if (s.inr === null) return null;
     if (s.inr > 10) return { fonte:"si", os:"2,5–5 mg per os" };
     if (s.inr >= 9) return { fonte:"surrogato", os:"2,5–5 mg per os" };
-    if (s.inr >= 5) return { fonte:"surrogato", os:"1–2,5 mg per os (2–5 mg per una correzione rapida)" };
+    if (s.inr >= 5) return { fonte:"surrogato", os:"1–2,5 mg per os (2–5 mg per una correzione rapida, più altri 1–2 mg se l'INR è ancora alto dopo 24 ore)" };
     if (s.inr > 4.5) return { fonte:"surrogato", os:null };
     return { fonte:"no" };
   }
@@ -413,7 +413,7 @@ html.js.motore-ko #nomotore{display:block}
   function nota(g, t) { return '<div class="nota ' + (g || "") + '">' + t + "</div>"; }
   function chip(k, t) { return '<span class="cat ' + k + '">' + t + "</span>"; }
   function passo(t, att) { return '<div class="passo' + (att ? " att" : "") + '"><span class="ico">' + (att ? "→" : "·") + '</span><span class="tx">' + t + "</span></div>"; }
-  var P27 = "ESC 2023 · Suppl., p. 27", P28 = "ESC 2023 · Suppl., p. 28";
+  var E22 = "ESC 2022, chirurgia non cardiaca, p. 3868", E22T = "ESC 2022, chirurgia non cardiaca, p. 3865", P27 = "ESC 2023 · Suppl., p. 27", P28 = "ESC 2023 · Suppl., p. 28";
   var ST = { idaru:"scheda tecnica di idarucizumab", andex:"scheda tecnica di andexanet alfa", ccp:"scheda tecnica del CCP a 4 fattori", fito:"scheda tecnica di fitomenadione", protamina:"scheda tecnica di protamina", ccpa:"scheda tecnica del CCP attivato", eptacog:"scheda tecnica di eptacog alfa" };
   var NOMI = { avk:"AVK", dabi:"dabigatran", apix:"apixaban", riva:"rivaroxaban", edox:"edoxaban", ufh:"eparina non frazionata", ebpm:"enoxaparina" };
 
@@ -457,7 +457,7 @@ html.js.motore-ko #nomotore{display:block}
       } else {
         if (s.inr === null) h += '<div class="esito">' + chip("kx", "—") + '<span class="muted">serve l\'INR</span></div>';
         else if (v.fonte === "si") { h += '<div class="esito"><span class="big">Vitamina K1</span>' + chip("k3", "INR " + nf(s.inr)) + "</div>" + nota("", "INR &gt;10 senza sanguinamento: la vitamina K1 <b>si può usare</b>, il rischio di emorragia può essere alto" + pgs(P27) + ".") + passo("<b>" + v.os + "</b>" + pgs(ST.fito) + "; negli anziani l'estremo basso.", true); bA = ["k3", "vitamina K per os"]; bD = ["k3", v.os.split(" per")[0]]; }
-        else if (v.fonte === "surrogato") { h += '<div class="esito"><span class="big">Vitamina K1: beneficio non dimostrato</span>' + chip("k3", "INR " + nf(s.inr)) + "</div>" + nota("", "Con INR 4,5–10 senza sanguinamento in corso, quattro studi hanno mostrato soltanto un INR corretto più in fretta, <b>nessun beneficio clinico</b>" + pgs(P27) + "; il rischio di emorragia sale sopra 4,5." + (v.os ? " Se si decide di darla: <b>" + v.os + "</b>" + pgs(ST.fito) + "." : " Fra 4,5 e 5 la scheda tecnica non dà una dose.")); bA = ["k2", "vitamina K da decidere"]; }
+        else if (v.fonte === "surrogato") { h += '<div class="esito"><span class="big">Vitamina K1: beneficio non dimostrato</span>' + chip("k3", "INR " + nf(s.inr)) + "</div>" + nota("", "Con INR 4,5–10 senza sanguinamento in corso, quattro studi hanno mostrato soltanto un INR corretto più in fretta, <b>nessun beneficio clinico</b>" + pgs(P27) + "; il rischio di emorragia sale sopra 4,5." + (v.os ? " Se si decide di darla: <b>" + v.os + "</b>; negli anziani l'estremo basso" + pgs(ST.fito) + "." : " Sopra 4,5 e sotto 5 la scheda tecnica non dà una dose.")); bA = ["k2", "vitamina K da decidere"]; }
         else { h += '<div class="esito"><span class="big">Nessun antidoto</span>' + chip("k1", "INR " + nf(s.inr)) + "</div>" + nota("spenta", "Con INR fino a 4,5 e un sanguinamento minore la fonte non chiede di invertire l'AVK" + pgs(P27) + ": si cura la sede e si rivaluta la dose."); bA = ["k1", "nessuno"]; }
       }
     }
@@ -471,6 +471,7 @@ html.js.motore-ko #nomotore{display:block}
       } else if (s.ac === "dabi") {
         h += '<div class="esito"><span class="big">Idarucizumab 5 g e.v.</span>' + chip("k4", "prima linea") + "</div>";
         h += passo("<b>5 g</b> (due flaconcini da 2,5 g/50 mL), due infusioni consecutive di 5–10 minuti o in bolo" + pgs(P27 + "; " + ST.idaru) + ". Rene: nessun aggiustamento" + pgs(ST.idaru) + ".", true);
+        if (chir) h += passo("Prima di una <b>chirurgia non cardiaca urgente</b> con rischio emorragico intermedio o alto va considerato (IIa B); il dabigatran si ferma subito (I C)" + pgs(E22) + ". Se il rischio dell'intervento è minimo quella raccomandazione non vale.");
         h += passo("Una <b>seconda dose da 5 g</b> se il sanguinamento recidiva con tempi di coagulazione ancora prolungati, o per un secondo intervento d'urgenza" + pgs(ST.idaru) + ".");
         if (s.peso !== null) h += passo("Se l'idarucizumab non c'è, seconda linea: CCP <b>" + nu(Math.round(CCP_NOAC * s.peso)) + " U</b> (25 U/kg, ripetibile), o CCP attivato <b>" + nu(Math.round(APCC * s.peso)) + " UI</b> (50 UI/kg, al massimo " + nu(Math.round(APCC_DIE * s.peso)) + " UI al giorno)" + pgs(P27) + ". Nessuno dei due è autorizzato in Italia per questo uso (vedi incoerenze).");
         else h += passo("Se l'idarucizumab non c'è, seconda linea: CCP 25 U/kg o CCP attivato 50 UI/kg (al massimo 200 UI/kg al giorno)" + pgs(P27) + ": serve il peso.");
@@ -480,7 +481,8 @@ html.js.motore-ko #nomotore{display:block}
         h += '<div class="esito"><span class="big">CCP, prima linea per gli anti-FXa</span></div>';
         h += passo(s.peso !== null ? "<b>CCP " + nu(Math.round(CCP_NOAC * s.peso)) + " U</b> (25 U/kg), ripetibile se serve" + pgs(P27) + ". In Italia il CCP è autorizzato solo per gli AVK (vedi incoerenze)." : "CCP 25 U/kg, ripetibile" + pgs(P27) + ": serve il peso.", true);
         if (s.peso !== null) { bA = ["k4", "CCP"]; bD = ["k4", nu(Math.round(CCP_NOAC * s.peso)) + " U"]; } else bA = ["k4", "CCP"];
-        if (chir) h += passo("<b>Andexanet</b>: non indicato prima di un intervento d'urgenza" + pgs(ST.andex) + "; per la neutralizzazione prima della chirurgia la fonte non dà altro: «—».");
+        if (chir) h += passo("Prima di una <b>chirurgia non cardiaca urgente</b>: l'anti-Xa si ferma subito (I C); se manca un antidoto specifico va considerato il CCP, anche attivato (IIa C)" + pgs(E22) + ", ma le prove in urgenza sono poche" + pgs(E22T) + ". La ESC 2022 non scrive i mg: la dose qui sopra è della ESC 2023, per il sanguinamento.");
+        if (chir) h += passo("<b>Andexanet</b>: per la scheda tecnica non è indicato prima di un intervento d'urgenza" + pgs(ST.andex) + ". La ESC 2022 dice che, fuori scheda, si può considerare solo in pericolo di vita; poi l'eparina può non funzionare" + pgs(E22T) + ": nessuna dose qui.");
         else if (anx.esito === "non_indicato") h += passo("<b>Andexanet</b>: non indicato per l'edoxaban" + pgs(ST.andex) + ".");
         else if (anx.esito === "nessuna") h += passo("<b>Andexanet</b>: " + (anx.manca ? "serve " + anx.manca + " dell'ultima compressa" : "con dose o ora dell'ultima assunzione non note la scheda tecnica <b>non raccomanda una dose</b>") + pgs(ST.andex) + ".");
         else {
