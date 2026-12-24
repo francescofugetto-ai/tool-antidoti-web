@@ -362,8 +362,8 @@ html.js.motore-ko #nomotore{display:block}
        dose o ora ignote: nessuna raccomandazione; solo apixaban e
        rivaroxaban); CCP a 4 fattori (AVK: INR 2,0-3,9 25 UI/kg, 4,0-6,0 35, >6,0 50;
        peso fino a 100 kg; non oltre 8 mL/min; nessuna indicazione per i
-       DOAC); fitomenadione (grave: 5-10 mg e.v. lenta, >=30 s; INR >5 e <9:
-       1-2,5 mg per os, 2-5 per correzione rapida; INR >9: 2,5-5 mg per os);
+       DOAC); fitomenadione (grave: 5-10 mg e.v. lenta, >=30 s; INR >=5 e <9:
+       1-2,5 mg per os, 2-5 per correzione rapida; INR >=9: 2,5-5 mg per os);
        protamina (10 mg per ~1400 UI di eparina; per EBPM 10 mg per
        1000 UI anti-Xa, parziale; singola iniezione <=50 mg; ridurre se
        >15 min dalla fine dell'eparina e.v.). */
@@ -396,8 +396,8 @@ html.js.motore-ko #nomotore{display:block}
     if (s.grav === "grave" || s.grav === "chir") return { ev:true };
     if (s.inr === null) return null;
     if (s.inr > 10) return { fonte:"si", os:"2,5–5 mg per os" };
-    if (s.inr > 9) return { fonte:"surrogato", os:"2,5–5 mg per os" };
-    if (s.inr > 5) return { fonte:"surrogato", os:"1–2,5 mg per os (2–5 mg per una correzione rapida)" };
+    if (s.inr >= 9) return { fonte:"surrogato", os:"2,5–5 mg per os" };
+    if (s.inr >= 5) return { fonte:"surrogato", os:"1–2,5 mg per os (2–5 mg per una correzione rapida)" };
     if (s.inr > 4.5) return { fonte:"surrogato", os:null };
     return { fonte:"no" };
   }
