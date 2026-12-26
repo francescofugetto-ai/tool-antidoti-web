@@ -200,6 +200,7 @@ document.addEventListener("input",function(ev){
   .chk.on .tx { color:var(--text-primary); }
   .chk.on .tx > b, .chk.on .tx { font-weight:500; }
   @media print { .bar { position:static; } }
+  .nb { white-space:nowrap; }
   .vv { font-family:var(--mono); font-size:12px; color:var(--text-muted); }
   select { font:500 13.5px var(--font); color:var(--text-primary); background:var(--surface); border:1px solid var(--border-strong); border-radius:8px; padding:6px 8px; max-width:100%; }
   .wk { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; padding:6px 0; border-bottom:1px dashed var(--border); }
@@ -318,7 +319,7 @@ html.js.motore-ko #nomotore{display:block}
   <div class="riga" id="rigaMin"><span class="fl">Minuti dalla fine dell'eparina e.v.</span><input type="text" autocomplete="off" id="minuti" min="0" max="1440" step="1" inputmode="numeric" placeholder="min"></div>
 </div>
 
-<div class="stage"><span class="stage-n">4</span><span class="stage-t">Anticoagulante</span><span class="stage-w">Suppl., p. 27 · schede tecniche</span></div>
+<div class="stage"><span class="stage-n">4</span><span class="stage-t">Anticoagulante</span><span class="stage-w">Suppl., p. 27 · schede tecniche · ESC/EACTS 2025, p. 4693</span></div>
 <div class="card" id="outAc"></div>
 
 <div class="stage"><span class="stage-n">5</span><span class="stage-t">Antiaggreganti</span><span class="stage-w">Suppl., p. 27–28</span></div>
@@ -328,7 +329,7 @@ html.js.motore-ko #nomotore{display:block}
 <div class="card"><h3>Limiti per questo paziente</h3><ul class="lista" id="limiti"></ul></div>
 
 <div class="foot">
-  <strong>Fonte.</strong> Byrne RA, Rossello X, Coughlan JJ, et al. 2023 ESC Guidelines for the management of acute coronary syndromes. <em>Eur Heart J</em> 2023;44:3720–3826, doi:10.1093/eurheartj/ehad191 — Supplementary data, sezione 12.1.3 (sanguinamento con antiaggreganti, AVK e NOAC, p. 27; cardiochirurgia e GP IIb/IIIa, p. 28). Per l'intervento non cardiaco d'urgenza: Halvorsen S, Mehilli J, Cassese S, et al. 2022 ESC Guidelines on cardiovascular assessment and management of patients undergoing non-cardiac surgery. <em>Eur Heart J</em> 2022;43:3826–3924, doi:10.1093/eurheartj/ehac270 — Rec. Table 14, p. 3868, e testo a p. 3865. <strong>Schede tecniche</strong>, lette fra il 1° e il 2 ottobre 2026: idarucizumab (EMA), andexanet alfa (EMA, autorizzazione condizionata), complesso protrombinico a 4 fattori (AIFA), fitomenadione (AIFA), protamina solfato (AIFA), complesso protrombinico attivato (AIFA), eptacog alfa (EMA). Ogni numero mostrato porta la sua provenienza.<br><br>
+  <strong>Fonte.</strong> Byrne RA, Rossello X, Coughlan JJ, et al. 2023 ESC Guidelines for the management of acute coronary syndromes. <em>Eur Heart J</em> 2023;44:3720–3826, doi:10.1093/eurheartj/ehad191 — Supplementary data, sezione 12.1.3 (sanguinamento con antiaggreganti, AVK e NOAC, p. 27; cardiochirurgia e GP IIb/IIIa, p. 28). Per l'intervento non cardiaco d'urgenza: Halvorsen S, Mehilli J, Cassese S, et al. 2022 ESC Guidelines on cardiovascular assessment and management of patients undergoing non-cardiac surgery. <em>Eur Heart J</em> 2022;43:3826–3924, doi:10.1093/eurheartj/ehac270 — Rec. Table 14, p. 3868, e testo a p. 3865. Per la valvola meccanica: Praz F, Borger MA, Lanz J, et al. 2025 ESC/EACTS Guidelines for the management of valvular heart disease. <em>Eur Heart J</em> 2025;46:4635–4736, doi:10.1093/eurheartj/ehaf194 — § 14.3.1.2 e 14.3.1.3, p. 4693. <strong>Schede tecniche</strong>, lette fra il 1° e il 2 ottobre 2026: idarucizumab (EMA), andexanet alfa (EMA, autorizzazione condizionata), complesso protrombinico a 4 fattori (AIFA), fitomenadione (AIFA), protamina solfato (AIFA), complesso protrombinico attivato (AIFA), eptacog alfa (EMA); e, il 26 dicembre 2026, warfarin e acenocumarolo (AIFA). Ogni numero mostrato porta la sua provenienza.<br><br>
   Strumento personale di studio e consultazione: <strong>non sostituisce il giudizio clinico né la scheda tecnica del farmaco</strong>. Non salva i dati e non li invia in rete.
 </div>
 </div>
@@ -366,7 +367,16 @@ html.js.motore-ko #nomotore{display:block}
        1-2,5 mg per os, 2-5 per correzione rapida; INR >=9: 2,5-5 mg per os);
        protamina (10 mg per ~1400 UI di eparina; per EBPM 10 mg per
        1000 UI anti-Xa, parziale; singola iniezione <=50 mg; ridurre se
-       >15 min dalla fine dell'eparina e.v.). */
+       >15 min dalla fine dell'eparina e.v.).
+     Valvola meccanica (26/12/2026, voce 86): 2025 ESC/EACTS, 14.3.1.2,
+     p. 4693. INR 4,5-10 senza sanguinamento: la vitamina K per os non da' un
+     beneficio, con una tendenza a minor sicurezza; INR >10: 2,0-3,0 mg per os;
+     sanguinamento maggiore: CCP a 4 fattori non attivato, dose d'inizio 12,5
+     invece di 25 UI/kg nelle protesi piu' trombogeniche («may be considered»).
+     Intervento urgente (14.3.1.3, stessa pagina): CCP a 4 fattori, se serve.
+     Lo strumento non chiede la valvola: lo ricorda, come il Tool INR.
+     Sospendere l'AVK con INR >10: scheda di warfarin, 4.2 e 4.9. Vitamina K
+     ev non oltre 1 mg/minuto: scheda di acenocumarolo, 4.9. */
   var CCP_NOAC = 25, APCC = 50, APCC_DIE = 200;                 // Suppl. p. 27
   var CONF = [[2.0, 25, 2500], [4.0, 35, 3500], [6.0, 50, 5000]];  // CCP a 4 fattori: INR 2,0-3,9 · 4,0-6,0 · >6,0; UI/kg; massimo
   var CONF_PESO = 100, PROT_UI = 1400, PROT_ANTIXA = 1000, PROT_MAX = 50, PROT_MIN = 15;
@@ -413,7 +423,11 @@ html.js.motore-ko #nomotore{display:block}
   function nota(g, t) { return '<div class="nota ' + (g || "") + '">' + t + "</div>"; }
   function chip(k, t) { return '<span class="cat ' + k + '">' + t + "</span>"; }
   function passo(t, att) { return '<div class="passo' + (att ? " att" : "") + '"><span class="ico">' + (att ? "→" : "·") + '</span><span class="tx">' + t + "</span></div>"; }
-  var E22 = "ESC 2022, chirurgia non cardiaca, p. 3868", E22T = "ESC 2022, chirurgia non cardiaca, p. 3865", P27 = "ESC 2023 · Suppl., p. 27", P28 = "ESC 2023 · Suppl., p. 28";
+  var E22 = "ESC 2022, chirurgia non cardiaca, p. 3868", E22T = "ESC 2022, chirurgia non cardiaca, p. 3865", P27 = "ESC 2023 · Suppl., p. 27", P28 = "ESC 2023 · Suppl., p. 28", V25 = "ESC/EACTS 2025, valvulopatie, p. 4693";
+  /* la valvola meccanica non si chiede: si ricorda, con le parole del Tool INR */
+  var VCODA = ". Con un sanguinamento minore la ESC/EACTS 2025 non dice che cosa fare. Lo strumento non chiede se c'è una valvola meccanica: il resto è nel Tool INR.";
+  var V10 = "<b>Valvola meccanica, senza sanguinamento: si sospende l'AVK</b>" + pgs("scheda tecnica di warfarin, § 4.2 e 4.9") + " <b>e si dà vitamina K1 per os, <span class='nb'>2,0–3,0 mg</span></b>, evitando l'ipercorrezione" + pgs(V25) + VCODA;
+  var V45 = "<b>Valvola meccanica, senza sanguinamento: niente vitamina K</b> (scelta nostra); si sospende per un periodo l'AVK. Aggiunta alla sospensione, la vitamina K per os non ha dato un beneficio, con una tendenza a minor sicurezza" + pgs(V25) + VCODA;
   var ST = { idaru:"scheda tecnica di idarucizumab", andex:"scheda tecnica di andexanet alfa", ccp:"scheda tecnica del CCP a 4 fattori", fito:"scheda tecnica di fitomenadione", protamina:"scheda tecnica di protamina", ccpa:"scheda tecnica del CCP attivato", eptacog:"scheda tecnica di eptacog alfa" };
   var NOMI = { avk:"AVK", dabi:"dabigatran", apix:"apixaban", riva:"rivaroxaban", edox:"edoxaban", ufh:"eparina non frazionata", ebpm:"enoxaparina" };
 
@@ -445,20 +459,26 @@ html.js.motore-ko #nomotore{display:block}
     /* AVK */
     else if (s.ac === "avk") {
       var v = vitK(s), c = ccpAvk(s.inr, s.peso);
+      /* scritto senza virgola: 31 per 3,1, o 12 per 1,2, che e' il paziente sotto range */
+      var VIRG = grave || chir ? "Controlla subito: da questo numero dipende la dose del CCP." : "Controlla prima di seguire quello che leggi qui sotto.";
+      if (s.inr !== null && s.inr > 20) h += nota("stop", "<b>INR " + nf(s.inr) + ": controlla il valore, forse manca la virgola.</b> " + VIRG);
+      else if (s.inr !== null && s.inr >= 10 && !/[.,]/.test(el("inr").value)) h += nota("stop", "<b>INR " + nf(s.inr) + ": è giusto, o volevi scrivere " + nf((s.inr / 10).toFixed(1)) + "?</b> " + VIRG);
       if (grave || chir) {
         h += '<div class="esito"><span class="big">Vitamina K e un agente rapido</span></div>';
         h += nota("", (chir ? "Intervento d'urgenza: la fonte scrive lo schema per il sanguinamento maggiore, e lo strumento lo applica. " : "") + "Con un sanguinamento maggiore o pericoloso per la vita in AVK va considerata la <b>vitamina K1 insieme a un agente rapido</b>: complesso protrombinico (CCP), plasma fresco congelato o fattore VIIa ricombinante" + pgs(P27) + ".");
-        h += passo("<b>Vitamina K1 5–10 mg e.v. lenta</b>, in almeno 30 secondi, con plasma o CCP; ripetibile" + pgs(ST.fito) + ". Agisce in 1–3 ore.", true);
+        h += passo("<b>Vitamina K1 5–10 mg e.v. lenta</b>, con plasma o CCP; ripetibile; agisce in 1–3 ore" + pgs(ST.fito) + ". In almeno 30 secondi secondo la stessa scheda, o a non più di 1 mg/minuto" + pgs("scheda tecnica di acenocumarolo, § 4.9") + ": la più lenta è la più prudente (scelta nostra).", true);
         if (s.inr === null || s.peso === null) h += '<div class="esito">' + chip("kx", "CCP —") + '<span class="muted">servono ' + (s.inr === null ? "l'INR" : "") + (s.inr === null && s.peso === null ? " e " : "") + (s.peso === null ? "il peso" : "") + "</span></div>";
         else if (c.sotto) h += passo("CCP: con INR " + nf(s.inr) + " (sotto 2,0) la scheda tecnica non dà una dose: «—»" + pgs(ST.ccp) + ".");
         else { h += passo("<b>CCP a 4 fattori " + nu(c.ui) + " UI</b> (" + c.uikg + " UI/kg di fattore IX per INR " + nf(s.inr) + (c.tetto ? "; peso contato fino a 100 kg, tetto " + nu(c.ui) + " UI" : "") + "), e.v. non oltre 8 mL/min; dose ripetuta non raccomandata" + pgs(ST.ccp) + ".", true); bD = ["k3", nu(c.ui) + " UI"]; }
+        if (grave) h += passo("<b>Valvola meccanica</b>: CCP a 4 fattori non attivato, preferito al plasma. Nelle protesi più trombogeniche si può considerare una dose d'inizio ridotta, <b><span class='nb'>12,5 invece</span> di 25 UI/kg</b>" + pgs(V25) + ". La fonte non dice quali siano, né come adattarla all'INR: il confronto è con 25 UI/kg, non con la dose calcolata sull'INR. La scheda tecnica del CCP non raccomanda di ripetere la dose. Il resto è nel Tool INR.");
+        if (chir) h += passo("<b>Valvola meccanica, procedura maggiore urgente</b>: CCP a 4 fattori per correggere in tempo l'INR, <b>se serve</b>" + pgs(V25) + "; qui la ESC/EACTS 2025 non nomina la vitamina K né la dose ridotta. Il resto è nel Tool INR.");
         h += passo("Fattore VIIa ricombinante: la fonte lo elenca, la scheda tecnica non lo autorizza per questo uso (vedi incoerenze).");
         bA = ["k4", "vitamina K + CCP"];
       } else {
         if (s.inr === null) h += '<div class="esito">' + chip("kx", "—") + '<span class="muted">serve l\'INR</span></div>';
-        else if (v.fonte === "si") { h += '<div class="esito"><span class="big">Vitamina K1</span>' + chip("k3", "INR " + nf(s.inr)) + "</div>" + nota("", "INR &gt;10 senza sanguinamento: la vitamina K1 <b>si può usare</b>, il rischio di emorragia può essere alto" + pgs(P27) + ".") + passo("<b>" + v.os + "</b>" + pgs(ST.fito) + "; negli anziani l'estremo basso.", true); bA = ["k3", "vitamina K per os"]; bD = ["k3", v.os.split(" per")[0]]; }
-        else if (v.fonte === "surrogato") { h += '<div class="esito"><span class="big">Vitamina K1: beneficio non dimostrato</span>' + chip("k3", "INR " + nf(s.inr)) + "</div>" + nota("", "Con INR 4,5–10 senza sanguinamento in corso, quattro studi hanno mostrato soltanto un INR corretto più in fretta, <b>nessun beneficio clinico</b>" + pgs(P27) + "; il rischio di emorragia sale sopra 4,5." + (v.os ? " Se si decide di darla: <b>" + v.os + "</b>; negli anziani l'estremo basso" + pgs(ST.fito) + "." : " Sopra 4,5 e sotto 5 la scheda tecnica non dà una dose.")); bA = ["k2", "vitamina K da decidere"]; }
-        else { h += '<div class="esito"><span class="big">Nessun antidoto</span>' + chip("k1", "INR " + nf(s.inr)) + "</div>" + nota("spenta", "Con INR fino a 4,5 e un sanguinamento minore la fonte non chiede di invertire l'AVK" + pgs(P27) + ": si cura la sede e si rivaluta la dose."); bA = ["k1", "nessuno"]; }
+        else if (v.fonte === "si") { h += '<div class="esito"><span class="big">Vitamina K1</span>' + chip("k3", "INR " + nf(s.inr)) + "</div>" + nota("", V10) + nota("", "INR &gt;10 senza sanguinamento: la vitamina K1 <b>si può usare</b>, il rischio di emorragia può essere alto" + pgs(P27) + ".") + passo("<b>Senza valvola meccanica: " + v.os + "</b>" + pgs(ST.fito) + "; negli anziani l'estremo basso.", true); bA = ["k3", "vitamina K per os"]; bD = ["k3", "valvola meccanica: 2,0–3,0 mg · <span class='nb'>senza: " + v.os.split(" per")[0] + "</span>"]; }
+        else if (v.fonte === "surrogato") { h += '<div class="esito"><span class="big">Vitamina K1: beneficio non dimostrato</span>' + chip("k3", "INR " + nf(s.inr)) + "</div>" + nota("", V45) + nota("", "Con INR 4,5–10 senza sanguinamento in corso, quattro studi hanno mostrato soltanto un INR corretto più in fretta, <b>nessun beneficio clinico</b>" + pgs(P27) + "; il rischio di emorragia sale sopra 4,5." + (v.os ? " Senza valvola meccanica, se si decide di darla: <b>" + v.os + "</b>; negli anziani l'estremo basso" + pgs(ST.fito) + "." : " Sopra 4,5 e sotto 5 la scheda tecnica non dà una dose.")); bA = ["k2", "vitamina K da decidere · valvola meccanica: no"]; }
+        else { h += '<div class="esito"><span class="big">Nessun antidoto</span>' + chip("k1", "INR " + nf(s.inr)) + "</div>" + (s.inr >= 4.5 ? nota("", V45) : "") + nota("spenta", "Con INR fino a 4,5 e un sanguinamento minore la fonte non chiede di invertire l'AVK" + pgs(P27) + ": si cura la sede e si rivaluta la dose."); bA = ["k1", "nessuno"]; }
       }
     }
 
@@ -544,6 +564,7 @@ html.js.motore-ko #nomotore{display:block}
     lim.push("Le opzioni della fonte non hanno classi di raccomandazione: stanno nel Supplementary data, non nelle tabelle delle raccomandazioni.");
     lim.push("Fondaparinux, bivalirudina e cangrelor non hanno un antidoto nella fonte: lo strumento non li elenca.");
     lim.push("Le soglie trasfusionali dei globuli rossi (strategia restrittiva &lt;7 g/dL, liberale &lt;9" + pgs(P28) + ") non sono calcolate: nella SCA con anemia si può considerare la restrittiva.");
+    if (s.ac === "avk") lim.push("Lo strumento non chiede se c'è una <b>valvola meccanica</b>: ricorda dove cambia la condotta. Con un sanguinamento minore e una valvola meccanica la ESC/EACTS 2025 non dice che cosa fare" + pgs(V25) + "; ne parlano le schede tecniche di acenocumarolo" + pgs("§ 4.9") + " e fitomenadione" + pgs("§ 4.2") + ".");
     if (noac && s.egfr !== null) lim.push("«Funzione renale ridotta» la fonte non la quantifica" + pgs(P27) + ": lo strumento la segnala sotto 50 mL/min/1,73 m², scelta sua.");
     if (noac && s.egfr === null) lim.push("Senza eGFR lo strumento non sa se l'effetto del NOAC durerà oltre le 12–24 h.");
     el("limiti").innerHTML = "<li>" + lim.join("</li><li>") + "</li>";
